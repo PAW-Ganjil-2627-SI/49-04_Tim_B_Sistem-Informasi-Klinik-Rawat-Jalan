@@ -265,9 +265,12 @@ td { font-size: 14px; }
 /* ===== TAMBAHAN MODUL DOKTER & MEDIS (Annisa Tulhusni) ===== */
 a.primary,
 a.secondary,
-a.edit-button {
+a.edit-button,
+.btn,
+a.btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     min-height: 38px;
     padding: 8px 13px;
     border: 1px solid transparent;
@@ -275,10 +278,49 @@ a.edit-button {
     font-size: 14px;
     font-weight: 650;
     text-decoration: none;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: background 0.15s ease;
 }
-a.secondary { border-color: var(--line); }
+a.secondary,
+.btn-secondary,
+a.btn-secondary {
+    border: 1px solid var(--line);
+    background: white;
+    color: var(--ink);
+}
+a.secondary:hover,
+.btn-secondary:hover,
+a.btn-secondary:hover {
+    background: var(--canvas);
+}
+.btn-primary,
+a.btn-primary {
+    background: var(--green);
+    color: white;
+}
+.btn-primary:hover,
+a.btn-primary:hover {
+    background: var(--green-dark);
+}
 a.edit-button { min-height: 32px; padding: 5px 9px; font-size: 13px; border-color: #c8ddd2; }
 .field small { display: block; margin-top: 5px; color: var(--red); font-size: 12px; }
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 26px;
+}
+.page-title h1 { margin: 0 0 7px; font-size: clamp(26px, 4vw, 34px); }
+.page-title p { margin: 0; color: var(--muted); }
+.table-heading-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
 
 /* ===== DASHBOARD 4 BOXES STYLES ===== */
 .dashboard-simple-container {

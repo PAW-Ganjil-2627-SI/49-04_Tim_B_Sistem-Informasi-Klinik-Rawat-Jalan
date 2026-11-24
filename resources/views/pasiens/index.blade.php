@@ -9,8 +9,8 @@
             <p>Kelola data pasien, nomor rekam medis, kontak, dan riwayat.</p>
         </div>
 
-        <a href="{{ route('pasiens.index') }}" class="btn btn-secondary">
-            &larr; Kembali ke Dashboard
+        <a href="{{ route('dashboard') }}" class="btn btn-secondary">
+            ⬅ Kembali ke Dashboard
         </a>
     </div>
 
