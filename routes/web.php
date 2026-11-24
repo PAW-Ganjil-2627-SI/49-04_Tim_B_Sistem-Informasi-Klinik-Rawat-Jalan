@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DokterController;
+use App\Http\Controllers\PasienController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard');
@@ -29,4 +30,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/dokter/{dokter}', [DokterController::class, 'destroy'])
         ->name('dokter.destroy')
         ->middleware('role:admin');
+
+    // Modul Manajemen Pasien (Meyriska)
+    Route::resource('pasiens', PasienController::class);
 });
