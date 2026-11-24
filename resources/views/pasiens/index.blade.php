@@ -14,10 +14,6 @@
         </a>
     </div>
 
-    @if (session('success'))
-        <p class="auth-message is-success">{{ session('success') }}</p>
-    @endif
-
     <div class="table-panel">
         <div class="table-heading">
             <h2>Daftar Pasien</h2>

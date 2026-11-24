@@ -23,32 +23,6 @@ class PasienController extends Controller
         ];
     }
 
-    private function messages(): array
-    {
-        return [
-            'required' => ':attribute wajib diisi.',
-            'digits'   => ':attribute harus berisi tepat :digits digit angka.',
-            'unique'   => ':attribute sudah terdaftar di sistem.',
-            'before_or_equal' => ':attribute tidak boleh melebihi tanggal hari ini.',
-            'in'       => 'Pilihan :attribute tidak valid.',
-        ];
-    }
-
-    private function attributes(): array
-    {
-        return [
-            'nama'              => 'Nama Lengkap',
-            'nik'               => 'NIK',
-            'tanggal_lahir'     => 'Tanggal Lahir',
-            'jenis_kelamin'     => 'Jenis Kelamin',
-            'nomor_hp'          => 'Nomor HP',
-            'nomor_rekam_medis' => 'Nomor Rekam Medis',
-            'alamat'            => 'Alamat',
-            'nama_kontak'       => 'Nama Kontak Darurat',
-            'nomor_kontak'      => 'Nomor Kontak Darurat',
-        ];
-    }
-
     public function index()
     {
         $pasiens = Pasien::latest()->get();
@@ -63,7 +37,7 @@ class PasienController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate($this->rules(), $this->messages(), $this->attributes());
+        $data = $request->validate($this->rules());
 
         Pasien::create($data);
 
@@ -83,7 +57,7 @@ class PasienController extends Controller
 
     public function update(Request $request, Pasien $pasien)
     {
-        $data = $request->validate($this->rules($pasien), $this->messages(), $this->attributes());
+        $data = $request->validate($this->rules($pasien));
 
         $pasien->update($data);
 
