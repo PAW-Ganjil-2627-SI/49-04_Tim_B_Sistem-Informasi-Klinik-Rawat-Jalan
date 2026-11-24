@@ -10,8 +10,8 @@
     </div>
 
     <div class="four-modules-grid">
-        <!-- 1. Manajemen Pasien -->
-        <div class="menu-box">
+        <!-- 1. Manajemen Pasien (Meyriska) -->
+        <div class="menu-box is-active-program">
             <div class="menu-box-icon" style="background:#e0f2fe; color:#0369a1;">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
@@ -25,11 +25,13 @@
                 <p>Pengelolaan data pendaftaran pasien, kartu identitas, antrean pemeriksaan, dan riwayat rekam medis.</p>
             </div>
             <div class="menu-box-footer">
-                <button class="menu-box-btn is-disabled" disabled>Segera Hadir</button>
+                <a href="{{ route('pasiens.index') }}" class="menu-box-btn is-primary">
+                    Manajemen Pasien ➔
+                </a>
             </div>
         </div>
 
-        <!-- 2. Dokter & Medis -->
+        <!-- 2. Dokter & Medis (Annisa) -->
         <div class="menu-box is-active-program">
             <div class="menu-box-icon" style="background:#e8f2ed; color:#176b55;">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
