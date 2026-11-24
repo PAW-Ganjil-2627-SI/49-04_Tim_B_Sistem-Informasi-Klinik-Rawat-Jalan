@@ -15,6 +15,17 @@
     </div>
 
     <div class="form-panel" style="max-width: 720px; margin: 0 auto;">
+        @if ($errors->any())
+            <div class="auth-message" style="margin-bottom: 20px;">
+                <strong>Gagal memperbarui data pasien:</strong>
+                <ul style="margin: 8px 0 0 16px; padding: 0;">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         <form action="{{ route('pasiens.update', $pasien) }}" method="POST">
             @csrf
             @method('PUT')
