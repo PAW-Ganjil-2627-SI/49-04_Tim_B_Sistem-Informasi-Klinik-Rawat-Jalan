@@ -353,6 +353,11 @@ a.edit-button { min-height: 32px; padding: 5px 9px; font-size: 13px; border-colo
     gap: 24px;
 }
 
+.facility-modules-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 24px;
+}
+
 .menu-box {
     position: relative;
     display: flex;

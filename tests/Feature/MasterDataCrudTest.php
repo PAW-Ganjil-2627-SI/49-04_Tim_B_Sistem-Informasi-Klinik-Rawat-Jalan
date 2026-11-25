@@ -35,9 +35,23 @@ class MasterDataCrudTest extends TestCase
         $this->actingAs($user)
             ->get(route('dashboard'))
             ->assertOk()
+            ->assertSee('Ruang Poliklinik')
+            ->assertDontSee('Lokasi Gedung')
+            ->assertDontSee('Inventaris Alat Medis');
+    }
+
+    public function test_room_polyclinic_page_exposes_all_facility_modules(): void
+    {
+        $user = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($user)
+            ->get(route('rooms.index'))
+            ->assertOk()
             ->assertSee('Lokasi Gedung')
             ->assertSee('Ruangan Poli')
-            ->assertSee('Inventaris Alat Medis');
+            ->assertSee('Inventaris Alat Medis')
+            ->assertSee(route('buildings.index'))
+            ->assertSee(route('equipment.index'));
     }
 
     public function test_facility_list_and_form_pages_render(): void
