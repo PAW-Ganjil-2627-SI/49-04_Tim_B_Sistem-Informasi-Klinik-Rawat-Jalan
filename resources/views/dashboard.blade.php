@@ -68,23 +68,37 @@
             </div>
         </div>
 
-        <!-- 4. Ruang Poliklinik -->
-        <div class="menu-box">
-            <div class="menu-box-icon" style="background:#f3e8ff; color:#7e22ce;">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="18" height="18" x="3" y="3" rx="2"></rect>
-                    <path d="M3 9h18"></path>
-                    <path d="M9 21V9"></path>
-                </svg>
+        @if (in_array(auth()->user()->role, ['admin', 'petugas']))
+            <div class="menu-box is-active-program">
+                <div class="menu-box-body">
+                    <h3>Lokasi Gedung</h3>
+                    <p>Kelola daftar lokasi gedung, kode, alamat, dan jumlah lantai.</p>
+                </div>
+                <div class="menu-box-footer">
+                    <a href="{{ route('buildings.index') }}" class="menu-box-btn is-primary">Kelola Lokasi Gedung ➔</a>
+                </div>
             </div>
-            <div class="menu-box-body">
-                <h3>Ruang Poliklinik</h3>
-                <p>Pengaturan fasilitas ruangan periksa, poli umum, poli gigi, poli anak, serta jadwal ketersediaan ruangan.</p>
+
+            <div class="menu-box is-active-program">
+                <div class="menu-box-body">
+                    <h3>Ruangan Poli</h3>
+                    <p>Atur jenis poli, lokasi gedung, lantai, dan status ruangan.</p>
+                </div>
+                <div class="menu-box-footer">
+                    <a href="{{ route('rooms.index') }}" class="menu-box-btn is-primary">Kelola Ruangan Poli ➔</a>
+                </div>
             </div>
-            <div class="menu-box-footer">
-                <button class="menu-box-btn is-disabled" disabled>Segera Hadir</button>
+
+            <div class="menu-box is-active-program">
+                <div class="menu-box-body">
+                    <h3>Inventaris Alat Medis</h3>
+                    <p>Kelola jumlah, kondisi, dan penempatan alat medis.</p>
+                </div>
+                <div class="menu-box-footer">
+                    <a href="{{ route('equipment.index') }}" class="menu-box-btn is-primary">Kelola Alat Medis ➔</a>
+                </div>
             </div>
-        </div>
+        @endif
     </div>
 </div>
 @endsection

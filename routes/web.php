@@ -1,9 +1,12 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BuildingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DokterController;
+use App\Http\Controllers\MedicalEquipmentController;
 use App\Http\Controllers\PasienController;
+use App\Http\Controllers\RoomController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard');
@@ -30,6 +33,14 @@ Route::middleware('auth')->group(function () {
     Route::delete('/dokter/{dokter}', [DokterController::class, 'destroy'])
         ->name('dokter.destroy')
         ->middleware('role:admin');
+
+    Route::middleware('role:admin,petugas')->group(function () {
+        Route::resource('buildings', BuildingController::class)->except('show');
+        Route::resource('rooms', RoomController::class)->except('show');
+        Route::resource('equipment', MedicalEquipmentController::class)
+            ->except('show')
+            ->parameters(['equipment' => 'medicalEquipment']);
+    });
 
     // Modul Manajemen Pasien (Meyriska)
     Route::resource('pasiens', PasienController::class);
