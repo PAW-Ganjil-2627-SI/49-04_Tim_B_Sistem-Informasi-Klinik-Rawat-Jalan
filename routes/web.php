@@ -8,6 +8,7 @@ use App\Http\Controllers\MedicalEquipmentController;
 use App\Http\Controllers\PasienController;
 use App\Http\Controllers\RoomController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ObatController;
 
 Route::redirect('/', '/dashboard');
 
@@ -44,4 +45,5 @@ Route::middleware('auth')->group(function () {
 
     // Modul Manajemen Pasien (Meyriska)
     Route::resource('pasiens', PasienController::class);
+    Route::resource('obat', ObatController::class);
 });
