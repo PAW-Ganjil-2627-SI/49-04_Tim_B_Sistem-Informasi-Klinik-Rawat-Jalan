@@ -15,7 +15,39 @@
         <p class="auth-message is-success">{{ session('success') }}</p>
     @endif
 
-    <div class="table-panel">
+    <div class="four-modules-grid facility-modules-grid">
+        <div class="menu-box is-active-program">
+            <div class="menu-box-body">
+                <h3>Lokasi Gedung</h3>
+                <p>Kelola nama, kode, alamat, dan jumlah lantai gedung klinik.</p>
+            </div>
+            <div class="menu-box-footer">
+                <a href="{{ route('buildings.index') }}" class="menu-box-btn is-primary">Kelola Lokasi Gedung ➔</a>
+            </div>
+        </div>
+
+        <div class="menu-box is-active-program">
+            <div class="menu-box-body">
+                <h3>Ruangan Poli</h3>
+                <p>Atur jenis poli, lokasi gedung, lantai, dan status ruangan.</p>
+            </div>
+            <div class="menu-box-footer">
+                <a href="#daftar-ruangan" class="menu-box-btn is-primary">Lihat Daftar Ruangan ➔</a>
+            </div>
+        </div>
+
+        <div class="menu-box is-active-program">
+            <div class="menu-box-body">
+                <h3>Inventaris Alat Medis</h3>
+                <p>Kelola jumlah, kondisi, dan penempatan alat medis klinik.</p>
+            </div>
+            <div class="menu-box-footer">
+                <a href="{{ route('equipment.index') }}" class="menu-box-btn is-primary">Kelola Alat Medis ➔</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-panel" id="daftar-ruangan">
         <div class="table-heading">
             <h2>Daftar Ruangan</h2>
             <div class="table-heading-right">

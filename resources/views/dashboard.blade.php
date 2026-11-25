@@ -70,32 +70,18 @@
 
         @if (in_array(auth()->user()->role, ['admin', 'petugas']))
             <div class="menu-box is-active-program">
+                <div class="menu-box-icon" style="background:#f3e8ff; color:#7e22ce;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                        <path d="M9 3v18M15 9h.01M15 15h.01M15 12h.01"></path>
+                    </svg>
+                </div>
                 <div class="menu-box-body">
-                    <h3>Lokasi Gedung</h3>
-                    <p>Kelola daftar lokasi gedung, kode, alamat, dan jumlah lantai.</p>
+                    <h3>Ruang Poliklinik</h3>
+                    <p>Kelola lokasi gedung, daftar ruangan poli, serta inventaris alat medis klinik.</p>
                 </div>
                 <div class="menu-box-footer">
-                    <a href="{{ route('buildings.index') }}" class="menu-box-btn is-primary">Kelola Lokasi Gedung ➔</a>
-                </div>
-            </div>
-
-            <div class="menu-box is-active-program">
-                <div class="menu-box-body">
-                    <h3>Ruangan Poli</h3>
-                    <p>Atur jenis poli, lokasi gedung, lantai, dan status ruangan.</p>
-                </div>
-                <div class="menu-box-footer">
-                    <a href="{{ route('rooms.index') }}" class="menu-box-btn is-primary">Kelola Ruangan Poli ➔</a>
-                </div>
-            </div>
-
-            <div class="menu-box is-active-program">
-                <div class="menu-box-body">
-                    <h3>Inventaris Alat Medis</h3>
-                    <p>Kelola jumlah, kondisi, dan penempatan alat medis.</p>
-                </div>
-                <div class="menu-box-footer">
-                    <a href="{{ route('equipment.index') }}" class="menu-box-btn is-primary">Kelola Alat Medis ➔</a>
+                    <a href="{{ route('rooms.index') }}" class="menu-box-btn is-primary">Ruang Poliklinik ➔</a>
                 </div>
             </div>
         @endif
