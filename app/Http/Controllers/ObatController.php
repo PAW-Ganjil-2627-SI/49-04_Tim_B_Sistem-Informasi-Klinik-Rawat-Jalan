@@ -9,7 +9,7 @@ class ObatController extends Controller
 {
     public function index()
     {
-        $obats = Obat::all();
+        $obats = Obat::latest()->get();
         return view('obat.index', compact('obats'));
     }
 
@@ -20,15 +20,42 @@ class ObatController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'kode_obat' => 'required|unique:obats',
-            'nama_obat' => 'required',
-            'kategori'  => 'required',
-            'stok'      => 'required|integer',
-            'harga'     => 'required|numeric',
+        $validated = $request->validate([
+            'nama_obat'  => 'required|string|max:100',
+            'jenis_obat' => 'required|in:Tablet,Sirup,Kapsul',
+            'dosis'      => 'required|string|max:100',
+            'harga'      => 'required|integer|min:0',
         ]);
 
-        Obat::create($request->all());
-        return redirect()->route('obat.index')->with('success', 'Obat berhasil ditambahkan');
+        Obat::create($validated);
+
+        return redirect()->route('obat.index')->with('success', $validated['nama_obat'] . ' berhasil ditambahkan.');
+    }
+
+    public function edit(Obat $obat)
+    {
+        return view('obat.edit', compact('obat'));
+    }
+
+    public function update(Request $request, Obat $obat)
+    {
+        $validated = $request->validate([
+            'nama_obat'  => 'required|string|max:100',
+            'jenis_obat' => 'required|in:Tablet,Sirup,Kapsul',
+            'dosis'      => 'required|string|max:100',
+            'harga'      => 'required|integer|min:0',
+        ]);
+
+        $obat->update($validated);
+
+        return redirect()->route('obat.index')->with('success', $validated['nama_obat'] . ' berhasil diperbarui.');
+    }
+
+    public function destroy(Obat $obat)
+    {
+        $nama = $obat->nama_obat;
+        $obat->delete();
+
+        return redirect()->route('obat.index')->with('success', $nama . ' berhasil dihapus.');
     }
 }
