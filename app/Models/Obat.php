@@ -7,11 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Obat extends Model
 {
     protected $fillable = [
-        'kode_obat',
         'nama_obat',
-        'kategori',
-        'stok',
+        'jenis_obat',
+        'dosis',
         'harga',
-        'keterangan',
     ];
 }
