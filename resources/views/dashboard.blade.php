@@ -64,7 +64,9 @@
                 <p>Pengelolaan persediaan stok obat klinik, kategori dan takaran dosis obat, serta resep apotek.</p>
             </div>
             <div class="menu-box-footer">
-                <button class="menu-box-btn is-disabled" disabled>Segera Hadir</button>
+                <a href="{{ route('obat.index') }}" class="menu-box-btn is-primary">
+                    Katalog Farmasi ➔
+                </a>
             </div>
         </div>
 
