@@ -47,3 +47,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('pasiens', PasienController::class);
     Route::resource('obat', ObatController::class);
 });
+
+Route::get('/api/obat', function () {
+    return \App\Models\Obat::all();
+});
