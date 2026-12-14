@@ -50,3 +50,8 @@ Route::middleware('auth')->group(function () {
 Route::get('/api/obat', function () {
     return \App\Models\Obat::all();
 });
+
+// API Pasien (Meyriska) - TP5
+Route::get('/api/pasiens', function () {
+    return \App\Models\Pasien::select('id', 'nama', 'jenis_kelamin', 'nomor_rekam_medis')->get();
+});
