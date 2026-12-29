@@ -52,7 +52,7 @@
         </div>
 
         <!-- 3. Katalog Farmasi -->
-        <div class="menu-box">
+        <div class="menu-box is-active-program">
             <div class="menu-box-icon" style="background:#fef3c7; color:#b45309;">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"></path>
